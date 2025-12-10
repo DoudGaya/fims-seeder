@@ -1,0 +1,393 @@
+[
+  {
+    "success": false,
+    "nin": "63925874467",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "67579494068",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "96644530914",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "20827887201",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "34193556019",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "85621241757",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "31357660151",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "93125682088",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "67339268882",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "29538376403",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "81483129367",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "85629752629",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "31509132560",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "39602299207",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "81593453885",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "47786802531",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "12345678901",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "22147024136",
+    "error": "Invalid response from NIMC",
+    "status": 500
+  },
+  {
+    "success": false,
+    "nin": "83011291280",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "48760249457",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "36672117521",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "73057152735",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "81387524201",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "16015171449",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "63378518948",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "09757859729",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "56154436026",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "01433046901",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "43387484460",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "41298481530",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "48424468189",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "35415854875",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "58858648926",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "64706969842",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "44252683444",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "61047361178",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "22545823729",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "30424774485",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "39812362405",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "57406845034",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "81148974038",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "64681849892",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "63267987485",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "92774251432",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "59849564411",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "25709764449",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "78276938102",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "30569261988",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "65952129072",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "71849564339",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "17668961664",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "37957460243",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "15742078913",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "69438383216",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "92985155570",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "23749537974",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "13011908753",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "93878343377",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "33056712607",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "80000541960",
+    "error": "norecord",
+    "status": 713
+  },
+  {
+    "success": false,
+    "nin": "24029396342",
+    "error": "fetch failed",
+    "status": 500
+  },
+  {
+    "success": false,
+    "nin": "JG139043274",
+    "error": "Invalid NIN format"
+  },
+  {
+    "success": false,
+    "nin": "JG137514374",
+    "error": "Invalid NIN format"
+  },
+  {
+    "success": false,
+    "nin": "JG053479684",
+    "error": "Invalid NIN format"
+  },
+  {
+    "success": false,
+    "nin": "JG138579386",
+    "error": "Invalid NIN format"
+  },
+  {
+    "success": false,
+    "nin": "JG146657126",
+    "error": "Invalid NIN format"
+  }
+]

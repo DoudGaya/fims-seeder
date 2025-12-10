@@ -1,0 +1,16 @@
+{
+  "lastProcessedIndex": 128565,
+  "stats": {
+    "totalProcessed": 128566,
+    "validated": 2440,
+    "validationFailed": 694,
+    "seeded": 2426,
+    "skippedDuplicate": 5584,
+    "skippedNoCluster": 6,
+    "errors": 119856,
+    "startTime": "2025-12-06T23:24:53.511Z",
+    "currentBatch": 2572,
+    "totalBatches": 2572,
+    "endTime": "2025-12-07T07:38:27.263Z"
+  }
+}
