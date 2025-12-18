@@ -1,25 +1,37 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { loadCSVFile, getUniqueNINs, CSVFarmerRow } from '@/lib/csvParser';
-import { seedFarmers, getSeederStatus, clearCheckpoint, SeederStats } from '@/lib/seeder';
-import fs from 'fs';
-import path from 'path';
+import { seedFarmersFromJob, getJobStatus } from '@/lib/seederCloud';
+import prisma from '@/lib/prisma';
 
 // Store for current seeding operation
 let isRunning = false;
-let currentStats: SeederStats | null = null;
-let csvRows: CSVFarmerRow[] = [];
+let currentJobId: string | null = null;
 
 // GET - Get seeder status
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
-    const status = await getSeederStatus();
-    
+    const { searchParams } = new URL(request.url);
+    const jobId = searchParams.get('jobId');
+
+    if (jobId) {
+      // Get specific job status
+      const status = await getJobStatus(jobId);
+      return NextResponse.json({
+        success: true,
+        ...status,
+      });
+    }
+
+    // Get current running job or latest jobs
+    const jobs = await prisma.seederJob.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 10,
+    });
+
     return NextResponse.json({
       success: true,
       isRunning,
-      stats: currentStats || status,
-      csvLoaded: csvRows.length > 0,
-      csvRowCount: csvRows.length,
+      currentJobId,
+      jobs,
     });
   } catch (error: any) {
     return NextResponse.json(
@@ -33,99 +45,139 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { action, csvPath, resume } = body;
+    const { action, jobId, resume } = body;
 
     switch (action) {
-      case 'load':
-        // Load CSV file
-        const filePath = csvPath || '../farmers NIN.csv';
-        const absolutePath = path.resolve(process.cwd(), filePath);
-        
-        if (!fs.existsSync(absolutePath)) {
-          return NextResponse.json(
-            { success: false, error: `CSV file not found: ${absolutePath}` },
-            { status: 400 }
-          );
-        }
-        
-        csvRows = await loadCSVFile(absolutePath);
-        const uniqueNINs = getUniqueNINs(csvRows);
-        
-        return NextResponse.json({
-          success: true,
-          message: 'CSV loaded successfully',
-          totalRows: csvRows.length,
-          uniqueNINs: uniqueNINs.length,
-          sampleRows: csvRows.slice(0, 5).map(row => ({
-            nin: row.identityNumber,
-            name: row.name,
-            phone: row.phone,
-            lga: row.lga,
-            cluster: row.cluster,
-          })),
-        });
-
       case 'start':
         if (isRunning) {
           return NextResponse.json(
-            { success: false, error: 'Seeder is already running' },
+            { success: false, error: 'A seeding job is already running' },
             { status: 400 }
           );
         }
-        
-        if (csvRows.length === 0) {
+
+        if (!jobId) {
           return NextResponse.json(
-            { success: false, error: 'Please load CSV file first' },
+            { success: false, error: 'Job ID is required' },
             { status: 400 }
           );
         }
-        
+
+        // Check if job exists
+        const job = await prisma.seederJob.findUnique({
+          where: { id: jobId },
+        });
+
+        if (!job) {
+          return NextResponse.json(
+            { success: false, error: 'Job not found' },
+            { status: 404 }
+          );
+        }
+
+        if (job.status === 'completed') {
+          return NextResponse.json(
+            { success: false, error: 'Job is already completed' },
+            { status: 400 }
+          );
+        }
+
         isRunning = true;
-        
-        // Run seeder in background (non-blocking)
-        seedFarmers(csvRows, {
-          startFromCheckpoint: resume === true,
-          onProgress: (stats) => {
-            currentStats = stats;
+        currentJobId = jobId;
+
+        // Update job status
+        await prisma.seederJob.update({
+          where: { id: jobId },
+          data: { 
+            status: 'processing',
+            startedAt: job.startedAt || new Date(),
           },
-        }).then((finalStats) => {
-          currentStats = finalStats;
+        });
+
+        // Run seeder in background (non-blocking)
+        seedFarmersFromJob(jobId, {
+          startFromCheckpoint: resume === true || job.status === 'paused',
+        }).then(async (success) => {
           isRunning = false;
-        }).catch((error) => {
+          currentJobId = null;
+          
+          if (success) {
+            await prisma.seederJob.update({
+              where: { id: jobId },
+              data: { 
+                status: 'completed',
+                completedAt: new Date(),
+              },
+            });
+          }
+        }).catch(async (error) => {
           console.error('Seeder error:', error);
           isRunning = false;
+          currentJobId = null;
+          
+          await prisma.seederJob.update({
+            where: { id: jobId },
+            data: { 
+              status: 'failed',
+              errorMessage: error.message,
+            },
+          });
         });
-        
+
         return NextResponse.json({
           success: true,
           message: 'Seeder started',
-          totalRows: csvRows.length,
+          jobId,
           resume: resume === true,
         });
 
-      case 'stop':
-        // Note: This is a soft stop - it will complete the current record
-        isRunning = false;
-        return NextResponse.json({
-          success: true,
-          message: 'Seeder stop requested',
-        });
-
-      case 'clear':
-        if (isRunning) {
+      case 'pause':
+        if (!isRunning || !currentJobId) {
           return NextResponse.json(
-            { success: false, error: 'Cannot clear while seeder is running' },
+            { success: false, error: 'No seeding job is running' },
             { status: 400 }
           );
         }
-        
-        clearCheckpoint();
-        currentStats = null;
-        csvRows = [];
-        
+
+        // Update job status to paused
+        await prisma.seederJob.update({
+          where: { id: currentJobId },
+          data: { status: 'paused' },
+        });
+
+        isRunning = false;
+        const pausedJobId = currentJobId;
+        currentJobId = null;
+
         return NextResponse.json({
           success: true,
-          message: 'Checkpoint and cache cleared',
+          message: 'Seeder paused',
+          jobId: pausedJobId,
+        });
+
+      case 'delete':
+        if (!jobId) {
+          return NextResponse.json(
+            { success: false, error: 'Job ID is required' },
+            { status: 400 }
+          );
+        }
+
+        if (isRunning && currentJobId === jobId) {
+          return NextResponse.json(
+            { success: false, error: 'Cannot delete a running job' },
+            { status: 400 }
+          );
+        }
+
+        // Delete job and all related records (cascade)
+        await prisma.seederJob.delete({
+          where: { id: jobId },
+        });
+
+        return NextResponse.json({
+          success: true,
+          message: 'Job deleted successfully',
         });
 
       default:

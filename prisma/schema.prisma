@@ -415,3 +415,66 @@ model TempNIN {
 
   @@map("temp_nin")
 }
+
+model SeederJob {
+  id                String             @id @default(cuid())
+  fileName          String
+  fileUrl           String             // S3 URL
+  fileSize          Int
+  totalRows         Int
+  uniqueNINs        Int
+  status            String             @default("pending") // pending, processing, completed, failed, paused
+  startedAt         DateTime?
+  completedAt       DateTime?
+  lastProcessedRow  Int                @default(0)
+  processedCount    Int                @default(0)
+  validatedCount    Int                @default(0)
+  failedCount       Int                @default(0)
+  seededCount       Int                @default(0)
+  duplicateCount    Int                @default(0)
+  noClusterCount    Int                @default(0)
+  errorCount        Int                @default(0)
+  errorMessage      String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  processedRecords  ProcessedRecord[]
+  validatedNINs     ValidatedNINCache[]
+
+  @@map("seeder_jobs")
+}
+
+model ProcessedRecord {
+  id        String     @id @default(cuid())
+  jobId     String
+  nin       String
+  rowNumber Int
+  status    String     // validated, failed, seeded, duplicate, no_cluster, error
+  result    Json?      // Store validation/error details
+  createdAt DateTime   @default(now())
+  job       SeederJob  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, nin])
+  @@index([jobId, status])
+  @@map("processed_records")
+}
+
+model ValidatedNINCache {
+  id                 String     @id @default(cuid())
+  jobId              String
+  nin                String
+  valid              Boolean
+  firstName          String?
+  middleName         String?
+  lastName           String?
+  dateOfBirth        String?
+  gender             String?
+  photoUrl           String?
+  state              String?
+  lga                String?
+  validationError    String?
+  createdAt          DateTime   @default(now())
+  job                SeederJob  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, nin])
+  @@map("validated_nin_cache")
+}
